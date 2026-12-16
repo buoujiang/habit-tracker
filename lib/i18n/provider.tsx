@@ -75,7 +75,11 @@ export function I18nProvider({
     } catch {
       cached = null;
     }
-    if (isLocale(cached) && cached !== locale) setLocale(cached);
+    if (isLocale(cached) && cached !== locale) {
+      // 首次进入时用本地缓存兜底（服务端读不到 localStorage），只发生一次
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLocale(cached);
+    }
   }, [locale, setLocale]);
 
   const value = useMemo<I18nContextValue>(
