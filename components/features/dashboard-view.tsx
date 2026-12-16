@@ -283,7 +283,7 @@ function HabitRow({
         <div className="flex flex-wrap items-center gap-2">
           <p className="truncate text-sm font-medium text-ink">{habit.name}</p>
           {habit.completedToday ? (
-            <span className="rounded-sm bg-success/15 px-1.5 py-0.5 text-[11px] font-medium text-success">
+            <span className="animate-pop-in rounded-sm bg-success/15 px-1.5 py-0.5 text-[11px] font-medium text-success">
               {t("habits.goalReached")}
             </span>
           ) : null}
@@ -329,7 +329,6 @@ function HabitRow({
           size="sm"
           data-tour={highlightCheckIn ? "habit-checkin" : undefined}
           loading={pending}
-          disabled={habit.completedToday && !pending}
           onClick={onCheckIn}
         >
           {habit.completedToday ? t("habits.goalReached") : t("habits.checkIn")}
