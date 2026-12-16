@@ -31,6 +31,8 @@ export function ThemeToggle() {
     } catch {
       stored = null;
     }
+    // 只在挂载后读一次本地缓存（服务端无法预知），属于「同步外部存储」而非级联更新
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isThemeMode(stored)) setMode(stored);
   }, []);
 

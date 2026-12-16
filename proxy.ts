@@ -12,7 +12,8 @@ import { updateSession } from "@/lib/supabase/proxy";
  * 3. Supabase 未配置 → 放行，由页面展示「需要配置环境变量」的醒目提示，而不是白屏。
  */
 const AUTH_PAGES = ["/login", "/register"];
-const PUBLIC_PREFIXES = ["/auth"];
+/** 公开页面：OAuth/邮箱确认回调，以及注册前需要阅读的隐私政策与用户协议 */
+const PUBLIC_PREFIXES = ["/auth", "/legal"];
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

@@ -13,10 +13,10 @@ import { APP_NAME } from "@/lib/env";
 import { useI18n } from "@/lib/i18n/provider";
 
 const NAV_ITEMS = [
-  { href: "/dashboard", labelKey: "nav.dashboard" },
-  { href: "/categories", labelKey: "nav.categories" },
-  { href: "/settings", labelKey: "nav.settings" },
-  { href: "/about", labelKey: "nav.about" },
+  { href: "/dashboard", labelKey: "nav.dashboard", tour: "nav-dashboard" },
+  { href: "/categories", labelKey: "nav.categories", tour: "nav-categories" },
+  { href: "/settings", labelKey: "nav.settings", tour: "nav-settings" },
+  { href: "/about", labelKey: "nav.about", tour: "nav-about" },
 ] as const;
 
 function NavIcon({ href }: { href: string }) {
@@ -87,6 +87,7 @@ export function AppShell({ email, children }: { email: string; children: React.R
               <Link
                 key={item.href}
                 href={item.href}
+                data-tour={item.tour}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
                   "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
