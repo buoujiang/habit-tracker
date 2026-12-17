@@ -320,8 +320,8 @@
     },
     "terms": {
       "updated": "Last updated: 2026-12-16",
-      "usageTitle": "Acceptable use",
-      "usageBody": "By using this app you agree to the terms below.\nDo not store illegal content.\nKeep your account and password safe — losses caused by a leaked password are borne by the account holder.\nDo not attack the service, mass-register accounts or scrape data.",
+      "usageTitle": "Acceptable use (by using this app you agree to the terms below)",
+      "usageBody": "Do not store illegal content.\nKeep your account and password safe — losses caused by a leaked password are borne by the account holder.\nDo not attack the service, mass-register accounts or scrape data.",
       "disclaimerTitle": "Disclaimer",
       "disclaimerBody": "The data recorded here is for personal habit tracking only and does not constitute medical, health or professional advice. Browser reminders depend on notification permission, whether the page is open, system sleep and network conditions, so delivery is not guaranteed. The service is provided \u201cas is\u201d; if a third-party service fails we will do our best to help but cannot guarantee availability.",
       "changesTitle": "Changes to these terms",
