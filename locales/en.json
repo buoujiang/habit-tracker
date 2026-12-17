@@ -251,6 +251,7 @@
   "stats": {
     "title": "Statistics",
     "range": "{start} – {end}",
+    "yearLabel": "{year}",
     "tabs": {
       "week": "Week",
       "month": "Month",

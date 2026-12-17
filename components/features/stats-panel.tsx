@@ -67,18 +67,21 @@ export async function StatsPanel({
   const percent = Math.round(summary.rate * 100);
   // 月视图的首日不一定是周一，用空白格把日期对齐到正确的星期列
   const leadingBlanks = period.tab === "week" ? 0 : weekdayIndex(period.start) - 1;
+  const yearLabel = t("stats.yearLabel", { year: period.start.slice(0, 4) });
+  const rangeLabel =
+    period.tab === "year"
+      ? yearLabel
+      : `${yearLabel} · ${t("stats.range", {
+          start: formatDateLabel(period.start, locale),
+          end: formatDateLabel(period.end, locale),
+        })}`;
 
   return (
     <section id="stats" className="space-y-3 scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold text-ink">{t("stats.title")}</h2>
-          <p className="mt-0.5 text-xs text-ink-muted">
-            {t("stats.range", {
-              start: formatDateLabel(period.start, locale),
-              end: formatDateLabel(period.end, locale),
-            })}
-          </p>
+          <p className="mt-0.5 text-xs text-ink-muted">{rangeLabel}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

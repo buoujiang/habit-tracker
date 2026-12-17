@@ -251,6 +251,7 @@
   "stats": {
     "title": "统计",
     "range": "{start} – {end}",
+    "yearLabel": "{year} 年",
     "tabs": {
       "week": "周",
       "month": "月",
