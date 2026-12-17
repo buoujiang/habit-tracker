@@ -248,6 +248,46 @@
     "addHabit": "New habit",
     "todaySection": "Today's habits"
   },
+  "stats": {
+    "title": "Statistics",
+    "range": "{start} – {end}",
+    "tabs": {
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    },
+    "period": {
+      "thisWeek": "This week",
+      "lastWeek": "Last week",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "thisYear": "This year",
+      "lastYear": "Last year"
+    },
+    "totalCheckIns": "Total check-ins",
+    "checkedHabits": "Habits checked",
+    "habitsUnit": "habits",
+    "completionRate": "Completion rate",
+    "rateHint": "Actual {actual} / expected {expected}",
+    "dailyTitle": "Daily check-ins",
+    "monthlyTitle": "Monthly check-ins",
+    "perHabitTitle": "Check-ins per habit (actual / expected)",
+    "perHabitValue": "{count} / {expected} times",
+    "dayEmpty": "No check-in",
+    "legendLess": "Less",
+    "legendMore": "More",
+    "empty": "No check-ins in this period yet — go finish a habit!",
+    "monthLabel": "{month}",
+    "weekShort": {
+      "mon": "Mo",
+      "tue": "Tu",
+      "wed": "We",
+      "thu": "Th",
+      "fri": "Fr",
+      "sat": "Sa",
+      "sun": "Su"
+    }
+  },
   "settings": {
     "title": "Settings",
     "subtitle": "Timezone, language and notification permission live here",

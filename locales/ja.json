@@ -248,6 +248,46 @@
     "addHabit": "習慣を追加",
     "todaySection": "今日の習慣"
   },
+  "stats": {
+    "title": "統計",
+    "range": "{start} – {end}",
+    "tabs": {
+      "week": "週",
+      "month": "月",
+      "year": "年"
+    },
+    "period": {
+      "thisWeek": "今週",
+      "lastWeek": "先週",
+      "thisMonth": "今月",
+      "lastMonth": "先月",
+      "thisYear": "今年",
+      "lastYear": "去年"
+    },
+    "totalCheckIns": "期間の合計チェック",
+    "checkedHabits": "チェック済みの習慣",
+    "habitsUnit": "個",
+    "completionRate": "達成率",
+    "rateHint": "実績 {actual} / 予定 {expected}",
+    "dailyTitle": "日別のチェック状況",
+    "monthlyTitle": "月別のチェック状況",
+    "perHabitTitle": "習慣ごとのチェック数（実績 / 予定）",
+    "perHabitValue": "{count} / {expected} 回",
+    "dayEmpty": "記録なし",
+    "legendLess": "少",
+    "legendMore": "多",
+    "empty": "この期間の記録はまだありません。習慣をチェックしてみましょう",
+    "monthLabel": "{month}月",
+    "weekShort": {
+      "mon": "月",
+      "tue": "火",
+      "wed": "水",
+      "thu": "木",
+      "fri": "金",
+      "sat": "土",
+      "sun": "日"
+    }
+  },
   "settings": {
     "title": "設定",
     "subtitle": "タイムゾーン・言語・通知の許可はここで管理します",

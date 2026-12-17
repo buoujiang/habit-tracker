@@ -248,6 +248,46 @@
     "addHabit": "新增习惯",
     "todaySection": "今日习惯"
   },
+  "stats": {
+    "title": "统计",
+    "range": "{start} – {end}",
+    "tabs": {
+      "week": "周",
+      "month": "月",
+      "year": "年"
+    },
+    "period": {
+      "thisWeek": "本周",
+      "lastWeek": "上周",
+      "thisMonth": "本月",
+      "lastMonth": "上月",
+      "thisYear": "今年",
+      "lastYear": "去年"
+    },
+    "totalCheckIns": "周期总打卡",
+    "checkedHabits": "已打卡习惯",
+    "habitsUnit": "个",
+    "completionRate": "打卡完成率",
+    "rateHint": "实际 {actual} / 应打卡 {expected}",
+    "dailyTitle": "每日打卡分布",
+    "monthlyTitle": "月度打卡分布",
+    "perHabitTitle": "各习惯打卡次数（打卡 / 应打卡）",
+    "perHabitValue": "{count} / {expected} 次",
+    "dayEmpty": "无打卡",
+    "legendLess": "少",
+    "legendMore": "多",
+    "empty": "该周期暂无打卡记录，快去完成习惯打卡吧",
+    "monthLabel": "{month} 月",
+    "weekShort": {
+      "mon": "一",
+      "tue": "二",
+      "wed": "三",
+      "thu": "四",
+      "fri": "五",
+      "sat": "六",
+      "sun": "日"
+    }
+  },
   "settings": {
     "title": "设置",
     "subtitle": "时区、语言与提醒权限都在这里",
