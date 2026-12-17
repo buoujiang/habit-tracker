@@ -43,7 +43,7 @@
 | 20 | `20-checkin-limit.png` | 达到上限提示「今天 3 次都完成啦」 |
 | 21 | `21-cancel-confirm.png` | 取消打卡二次确认 |
 | 22 | `22-cancel-success.png` | 取消成功提示「已取消 1 次，今天还剩 1 次」 |
-| 23 | `23-complete-all-success.png` | 一键完成成功：「成功补齐 N 条记录」 |
+| 23 | `23-complete-all-success.png` | 一键完成成功：「成功一键打卡 N 条记录」 |
 | 24 | `24-complete-all-nothing.png` | 重复点击一键完成：「这个分类今天已经全部达标了」 |
 | 25 | `25-complete-all-partial.png` | 部分失败：「成功 N / 跳过 M / 失败 K」+ 重试入口 |
 
@@ -72,10 +72,10 @@
 
 | 编号 | 文件名 | 内容要点 |
 | --- | --- | --- |
-| 37 | `37-about-app.png` | 关于本应用：应用名、版本 v1.0.0、技术栈 |
-| 38 | `38-privacy.png` | 隐私政策（收集数据 / 用途 / 存储 / RLS / 权利 / 联系方式） |
-| 39 | `39-terms.png` | 用户协议（使用规范 + 免责说明） |
-| 40 | `40-feedback-changelog.png` | 意见反馈（联系邮箱）与版本更新记录 |
+| 38 | `38-legal-privacy.png` | 隐私政策（收集哪些数据 + 数据用途），也是关于页的默认 tab |
+| 39 | `39-legal-terms.png` | 用户协议（使用规范 + 免责说明 + 协议变更） |
+| 40 | `40a-about-feedback.png` | 意见反馈（联系邮箱） |
+| 40 | `40b-about-changelog.png` | 版本更新记录（v1.0.0 标题 + 日期） |
 
 ## 八、移动端（390×844）
 

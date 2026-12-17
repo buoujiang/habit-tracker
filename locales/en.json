@@ -66,7 +66,7 @@
     "verifyFailed": "That activation link has expired or was already used. Please log in again or request a new email",
     "checkEmailTitle": "Check your activation email",
     "checkEmailBody": "We sent an activation link to {email}. Click it to log in. If it doesn't arrive, wait a moment or resend it.",
-    "highlight1": "Organize habits by category and complete today in one tap",
+    "highlight1": "Organize habits by category and check in for today in one tap",
     "highlight2": "Daily N-times check-ins with live progress",
     "highlight3": "Browser reminders for daily, weekly, monthly or yearly goals",
     "signUpNeedConfirm": "Account created. Check your inbox and click the activation link before logging in",
@@ -120,7 +120,7 @@
   },
   "categories": {
     "title": "Habit categories",
-    "subtitle": "Use color and icon as small accents to tell contexts apart",
+    "subtitle": "Color and icons can tell different contexts apart",
     "add": "New category",
     "newTitle": "New category",
     "editTitle": "Edit category",
@@ -140,7 +140,7 @@
     "emptyTitle": "No categories yet",
     "emptyBody": "Create your first category to group your habits.",
     "completeAll": "Complete this category",
-    "completing": "Completing…",
+    "completing": "One-tap check-in…",
     "noHabits": "No habits in this category yet — add one first",
     "sortTip": "Order: move up / down"
   },
@@ -232,11 +232,11 @@
     "emptyBody": "Create a habit and start tracking today.",
     "createHabit": "Create a habit",
     "completeAll": "Complete all",
-    "completeAllSuccess": "Added {count} check-ins",
+    "completeAllSuccess": "Added {count} check-ins with one tap",
     "completeAllSkipped": "{count} check-ins were already complete and skipped",
     "completeAllPartial": "Succeeded {success} / skipped {skipped} / failed {failed} — you can retry",
     "completeAllNothing": "Everything in this category is already done today",
-    "completeAllFailed": "Couldn't complete them. Please try again later",
+    "completeAllFailed": "One-tap check-in failed. Please try again later",
     "retry": "Retry",
     "dayUnit": "days",
     "timesUnit": "times",
@@ -280,15 +280,11 @@
   "about": {
     "title": "About",
     "tabs": {
-      "about": "About this app",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
       "feedback": "Feedback",
       "changelog": "Changelog"
     },
-    "appName": "App name",
-    "version": "Version",
-    "techStack": "Tech stack",
     "feedbackTitle": "Feedback",
     "feedbackBody": "Feature requests or bug reports are welcome by email.",
     "contact": "Contact email",
@@ -308,51 +304,31 @@
     "s3Title": "Check in",
     "s3Body": "Tap Check in on the dashboard. A daily N-times habit needs all N check-ins to count as done.",
     "s4Title": "Complete a whole category",
-    "s4Body": "The Complete all button fills in today's missing check-ins for a category. Clicking again never duplicates records.",
+    "s4Body": "The Complete all button one-tap checks in the habits of a category that are still short of today's goal. Clicking again never duplicates records.",
     "s5Title": "Dashboard numbers",
     "s5Body": "The ring is today's progress; streaks only count completed days. Weekly / monthly / yearly goals show their own period progress.",
     "s6Title": "Settings and help",
     "s6Body": "Switch between 中文 / 日本語 / English and pick your timezone in Settings. You can replay this tour there any time."
   },
   "legal": {
-    "about": {
-      "intro": "HabitFlow is a lightweight personal habit tracker built around four actions: categories → habits → check-ins → dashboard. It supports N check-ins per day, one-tap category completion, per-occurrence and per-period reminders, and a Chinese / Japanese / English interface.",
-      "backgroundTitle": "Why it exists",
-      "background": "Most habit trackers only support one check-in per day, which fits poorly for habits like medication or drinking water that happen several times a day; cross-timezone usage also tends to shift check-ins onto the wrong date. This project was implemented end-to-end (requirements document to running app) for an enterprise AI capability training program, with extra care on the three error-prone areas: N-times-per-day check-ins, timezone conversion and streak calculation.",
-      "techStackTitle": "Tech stack",
-      "techStack": "UI: Next.js (App Router) + TypeScript + Tailwind CSS. Auth, database and isolation: Supabase (Auth + Postgres + RLS). Reminders: browser Web Notification plus an in-page timer. Everything is configured through environment variables, and the frontend only uses the anonymous key — no server key is ever shipped."
-    },
     "privacy": {
       "updated": "Last updated: 2026-12-16",
-      "intro": "This policy explains what data the app collects, why, where it lives, and how you can manage it.",
       "collectTitle": "What we collect",
       "collectBody": "Your email address (for sign-up and login); habit names, their category and goal frequency; check-in records (date and occurrence number within the day); reminder settings (times and repeat rules); timezone and interface language settings.",
       "purposeTitle": "How it is used",
-      "purposeBody": "Only to show your habit progress, calculate streaks, remind you at the times you configured, and remember your interface preferences. No advertising, no profiling, no selling or sharing with third parties.",
-      "storageTitle": "Where it is stored",
-      "storageBody": "All business data lives in your own Supabase cloud project (Postgres). The browser only caches preferences such as interface language, timezone and tour state so they survive a refresh.",
-      "isolationTitle": "How data is isolated",
-      "isolationBody": "Every table has row level security enabled with a user_id = auth.uid() policy. Other signed-in users cannot read your habits or check-ins, and the frontend only holds the anonymous key, never a server key.",
-      "rightsTitle": "Your rights",
-      "rightsBody": "You can view, edit and delete your own categories, habits and check-ins at any time inside the app; deleting a habit or category also deletes its check-ins and reminder rules. Contact us at the address below to close your account or export your data.",
-      "contactTitle": "Contact",
-      "contactBody": "Email: {email}"
+      "purposeBody": "Only to show your habit progress, calculate streaks, remind you at the times you configured, and remember your interface preferences. No advertising, no profiling, no selling or sharing with third parties."
     },
     "terms": {
       "updated": "Last updated: 2026-12-16",
-      "intro": "By using this app you agree to the terms below.",
       "usageTitle": "Acceptable use",
-      "usageBody": "Do not store illegal content. Keep your account and password safe — losses caused by a leaked password are borne by the account holder. Do not attack the service, mass-register accounts or scrape data.",
+      "usageBody": "By using this app you agree to the terms below. Do not store illegal content. Keep your account and password safe — losses caused by a leaked password are borne by the account holder. Do not attack the service, mass-register accounts or scrape data.",
       "disclaimerTitle": "Disclaimer",
       "disclaimerBody": "The data recorded here is for personal habit tracking only and does not constitute medical, health or professional advice. Browser reminders depend on notification permission, whether the page is open, system sleep and network conditions, so delivery is not guaranteed. The service is provided \u201cas is\u201d; if a third-party service fails we will do our best to help but cannot guarantee availability.",
       "changesTitle": "Changes to these terms",
-      "changesBody": "We may update these terms and will show the updated version in the app. Continued use means you accept the updated terms.",
-      "contactTitle": "Contact",
-      "contactBody": "Email: {email}"
+      "changesBody": "We may update these terms and will show the updated version in the app. Continued use means you accept the updated terms."
     },
     "changelog": {
-      "v100Title": "v1.0.0 · First runnable release",
-      "v100Body": "Email sign-up, login and persistent sessions; category management (macaron accents, ordering, one-tap completion); habit management (N times per day / week / month / year); per-occurrence and per-period browser reminders; check in and undo; dashboard stats, progress ring and streaks; timezone switching with Chinese / Japanese / English UI; onboarding tour; privacy policy and terms of service."
+      "v100Title": "v1.0.0 · First runnable release"
     }
   }
 }

@@ -1,19 +1,16 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n/provider";
-import { CONTACT_EMAIL, type LegalSection } from "@/constants/legal";
+import { type LegalSection } from "@/constants/legal";
 
 /**
  * 隐私政策 / 用户协议的渲染器。
- * 长文案全部放在 locales/*.json 的 legal 段，这里只按顺序渲染标题与正文，
- * 联系邮箱统一用 CONTACT_EMAIL 常量注入，避免文案里出现多个不一致的邮箱。
+ * 长文案全部放在 locales/*.json 的 legal 段，这里只按顺序渲染标题与正文。
  */
 export function LegalDocument({
-  introKey,
   updatedKey,
   sections,
 }: {
-  introKey: string;
   updatedKey: string;
   sections: LegalSection[];
 }) {
@@ -22,15 +19,12 @@ export function LegalDocument({
   return (
     <div className="space-y-4">
       <p className="text-xs text-ink-muted">{t(updatedKey)}</p>
-      <p className="text-sm leading-relaxed text-ink-soft">{t(introKey)}</p>
 
       <div className="space-y-4">
         {sections.map((section) => (
           <section key={section.titleKey} className="space-y-1">
             <h3 className="text-sm font-semibold text-ink">{t(section.titleKey)}</h3>
-            <p className="text-sm leading-relaxed text-ink-soft">
-              {t(section.bodyKey, { email: CONTACT_EMAIL })}
-            </p>
+            <p className="text-sm leading-relaxed text-ink-soft">{t(section.bodyKey)}</p>
           </section>
         ))}
       </div>

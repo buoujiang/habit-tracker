@@ -59,7 +59,6 @@ export default async function LegalPage({ params }: { params: Promise<{ doc: str
 
       <Card className="mt-4 p-5">
         <LegalDocument
-          introKey={`legal.${doc}.intro`}
           updatedKey={`legal.${doc}.updated`}
           sections={target.sections}
         />

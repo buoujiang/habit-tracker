@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 
 import { signOut } from "@/actions/auth";
 import { updateTimezone } from "@/actions/profile";
-import { LanguageSwitcher } from "@/components/features/language-switcher";
 import { ThemeToggle } from "@/components/features/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useToast } from "@/components/ui/toast";
 import { FALLBACK_TIME_ZONE, PRIORITY_TIME_ZONES } from "@/lib/dates";
+import { localeLabels, locales, type Locale } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/provider";
 import { TOUR_START_EVENT } from "@/lib/tour";
 
@@ -40,7 +40,7 @@ const FALLBACK_ZONE_LIST = [
 const AUTO_VALUE = "__auto";
 
 /**
- * 设置页：时区 / 语言 / 主题 / 通知权限 / 功能演示 / 账号。
+ * 设置页：功能演示 / 通知权限 / 时区 / 语言与主题 / 账号。
  * 时区切换必须二次确认，并明确告知「只影响此后的写入与今天判定，不回改历史」。
  */
 export function SettingsView({
@@ -50,7 +50,7 @@ export function SettingsView({
   email: string;
   profileTimezone: string | null;
 }) {
-  const { t } = useI18n();
+  const { locale, setLocale, t } = useI18n();
   const toast = useToast();
   const confirm = useConfirm();
   const router = useRouter();
@@ -178,6 +178,44 @@ export function SettingsView({
         <p className="mt-1 text-sm text-ink-soft">{t("settings.subtitle")}</p>
       </div>
 
+      <Card className="space-y-3 p-5">
+        <div>
+          <p className="text-sm font-semibold text-ink">{t("settings.tourTitle")}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{t("settings.tourDesc")}</p>
+        </div>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => window.dispatchEvent(new Event(TOUR_START_EVENT))}
+        >
+          {t("settings.replayTour")}
+        </Button>
+      </Card>
+
+      <Card className="space-y-3 p-5">
+        <div>
+          <p className="text-sm font-semibold text-ink">{t("settings.notificationTitle")}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">
+            {t("settings.notificationDesc")}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-sm bg-surface-muted px-2 py-1 text-xs text-ink-soft">
+            {permission === "granted"
+              ? t("settings.notificationGranted")
+              : permission === "denied"
+                ? t("settings.notificationDenied")
+                : permission === "unsupported"
+                  ? t("settings.notificationUnsupported")
+                  : t("reminders.permissionRequired")}
+          </span>
+          <Button variant="secondary" size="sm" onClick={() => void handleGrantPermission()}>
+            {t("settings.notificationGrant")}
+          </Button>
+        </div>
+        <p className="text-xs leading-relaxed text-ink-muted">{t("reminders.pageClosedHint")}</p>
+      </Card>
+
       <Card className="space-y-3 p-5" data-tour="settings-timezone">
         <div>
           <p className="text-sm font-semibold text-ink">{t("settings.timezoneTitle")}</p>
@@ -212,15 +250,25 @@ export function SettingsView({
       </Card>
 
       <Card className="space-y-3 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-ink">{t("settings.languageTitle")}</p>
-            <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">
-              {t("settings.languageDesc")}
-            </p>
-          </div>
-          <LanguageSwitcher />
+        <div>
+          <p className="text-sm font-semibold text-ink">{t("settings.languageTitle")}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">
+            {t("settings.languageDesc")}
+          </p>
         </div>
+
+        <select
+          aria-label={t("settings.languageTitle")}
+          value={locale}
+          onChange={(event) => setLocale(event.target.value as Locale)}
+          className="h-11 w-full rounded-md border border-line bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40"
+        >
+          {locales.map((item) => (
+            <option key={item} value={item}>
+              {localeLabels[item].native}
+            </option>
+          ))}
+        </select>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
           <div className="min-w-0">
@@ -229,44 +277,6 @@ export function SettingsView({
           </div>
           <ThemeToggle />
         </div>
-      </Card>
-
-      <Card className="space-y-3 p-5">
-        <div>
-          <p className="text-sm font-semibold text-ink">{t("settings.notificationTitle")}</p>
-          <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">
-            {t("settings.notificationDesc")}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-sm bg-surface-muted px-2 py-1 text-xs text-ink-soft">
-            {permission === "granted"
-              ? t("settings.notificationGranted")
-              : permission === "denied"
-                ? t("settings.notificationDenied")
-                : permission === "unsupported"
-                  ? t("settings.notificationUnsupported")
-                  : t("reminders.permissionRequired")}
-          </span>
-          <Button variant="secondary" size="sm" onClick={() => void handleGrantPermission()}>
-            {t("settings.notificationGrant")}
-          </Button>
-        </div>
-        <p className="text-xs leading-relaxed text-ink-muted">{t("reminders.pageClosedHint")}</p>
-      </Card>
-
-      <Card className="space-y-3 p-5">
-        <div>
-          <p className="text-sm font-semibold text-ink">{t("settings.tourTitle")}</p>
-          <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{t("settings.tourDesc")}</p>
-        </div>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => window.dispatchEvent(new Event(TOUR_START_EVENT))}
-        >
-          {t("settings.replayTour")}
-        </Button>
       </Card>
 
       <Card className="space-y-3 p-5">
