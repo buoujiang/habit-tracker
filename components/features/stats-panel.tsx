@@ -72,6 +72,8 @@ export async function StatsPanel({
   const t = createTranslator(locale);
 
   const percent = Math.round(summary.rate * 100);
+  // 该周期没有应打卡基数（例如习惯创建前的周期）时，完成率没有意义，显示占位符而不是 0%
+  const hasExpected = summary.expected > 0;
   // 月视图的首日不一定是周一，用空白格把日期对齐到正确的星期列
   const leadingBlanks = period.tab === "week" ? 0 : weekdayIndex(period.start) - 1;
   const yearLabel = t("stats.yearLabel", { year: period.start.slice(0, 4) });
@@ -213,9 +215,10 @@ export async function StatsPanel({
           )}
           <Metric
             label={t("stats.completionRate")}
-            value={`${percent}%`}
+            value={hasExpected ? `${percent}%` : "—"}
             unit=""
-            progress={percent}
+            hint={hasExpected ? undefined : t("stats.noExpected")}
+            progress={hasExpected ? percent : undefined}
           />
         </div>
 
@@ -246,7 +249,7 @@ export async function StatsPanel({
                       </span>
                     </span>
                     <span className="w-9 shrink-0 text-right text-ink-muted">
-                      {Math.round(month.rate * 100)}%
+                      {month.expected > 0 ? `${Math.round(month.rate * 100)}%` : "—"}
                     </span>
                   </li>
                 ))}

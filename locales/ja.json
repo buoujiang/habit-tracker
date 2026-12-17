@@ -283,6 +283,7 @@
     "emptyHabit": "この期間、この習慣の記録はまだありません。1 回チェックしてみましょう",
     "completionRate": "達成率",
     "rateHint": "実績 {actual} / 予定 {expected}",
+    "noExpected": "この期間に予定されたチェックはありません",
     "dailyTitle": "日別のチェック状況",
     "monthlyTitle": "月別のチェック状況",
     "perHabitTitle": "習慣ごとのチェック数（実績 / 予定）",

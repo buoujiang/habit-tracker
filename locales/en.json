@@ -283,6 +283,7 @@
     "emptyHabit": "No check-ins for this habit in this period yet — go check it once!",
     "completionRate": "Completion rate",
     "rateHint": "Actual {actual} / expected {expected}",
+    "noExpected": "No check-ins were due in this period",
     "dailyTitle": "Daily check-ins",
     "monthlyTitle": "Monthly check-ins",
     "perHabitTitle": "Check-ins per habit (actual / expected)",
