@@ -195,6 +195,7 @@
     "countLabel": "Reminder count",
     "countHint": "1 ≤ count ≤ daily target",
     "timeLabel": "Time for reminder {index}",
+    "timeLabelSingle": "Reminder time",
     "repeatLabel": "Reminder frequency",
     "repeatDaily": "Every day",
     "repeatWeekly": "On weekdays",

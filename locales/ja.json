@@ -195,6 +195,7 @@
     "countLabel": "リマインダー回数",
     "countHint": "1 ≤ 回数 ≤ 1日の目標回数",
     "timeLabel": "{index} 回目の通知時刻",
+    "timeLabelSingle": "通知時刻",
     "repeatLabel": "通知の頻度",
     "repeatDaily": "毎日",
     "repeatWeekly": "曜日指定",

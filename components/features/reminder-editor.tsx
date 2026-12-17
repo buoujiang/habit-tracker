@@ -200,7 +200,11 @@ export function ReminderEditor({
                   <TimeField
                     key={index}
                     id={`reminder-time-${index}`}
-                    label={t("reminders.timeLabel", { index: index + 1 })}
+                    label={
+                      reminders.length === 1
+                        ? t("reminders.timeLabelSingle")
+                        : t("reminders.timeLabel", { index: index + 1 })
+                    }
                     value={item.time}
                     invalid={item.time.length > 0 && !isValidTime(item.time)}
                     onChange={(time) => {
@@ -318,7 +322,7 @@ export function ReminderEditor({
 
               <TimeField
                 id="reminder-time-period"
-                label={t("reminders.timeLabel", { index: 1 })}
+                label={t("reminders.timeLabelSingle")}
                 value={rule.time}
                 invalid={rule.time.length > 0 && !isValidTime(rule.time)}
                 onChange={(time) => updateRule({ time })}
@@ -361,16 +365,13 @@ function TimeField({
       </label>
       <input
         id={id}
-        type="text"
-        inputMode="numeric"
-        placeholder="20:00"
-        maxLength={5}
+        type="time"
         value={value}
         aria-invalid={invalid || undefined}
         onChange={(event) => onChange(event.target.value)}
         className={cn(
           "h-11 w-full rounded-md border bg-surface px-3 text-sm text-ink transition-colors",
-          "placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40",
+          "focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40",
           invalid ? "border-danger" : "border-line hover:border-line-strong",
         )}
       />

@@ -195,6 +195,7 @@
     "countLabel": "提醒次数",
     "countHint": "1 ≤ 次数 ≤ 今日目标次数",
     "timeLabel": "第 {index} 次提醒时间",
+    "timeLabelSingle": "提醒时间",
     "repeatLabel": "提醒频率",
     "repeatDaily": "按天",
     "repeatWeekly": "按星期几",
