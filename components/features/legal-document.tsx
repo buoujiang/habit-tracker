@@ -24,7 +24,9 @@ export function LegalDocument({
         {sections.map((section) => (
           <section key={section.titleKey} className="space-y-1">
             <h3 className="text-sm font-semibold text-ink">{t(section.titleKey)}</h3>
-            <p className="text-sm leading-relaxed text-ink-soft">{t(section.bodyKey)}</p>
+            <p className="whitespace-pre-line text-sm leading-relaxed text-ink-soft">
+              {t(section.bodyKey)}
+            </p>
           </section>
         ))}
       </div>

@@ -4,8 +4,8 @@
  * 组件里不允许硬编码大段文字。
  */
 
-/** 意见反馈里展示的联系邮箱（占位实现，替换成真实邮箱只改这里） */
-export const CONTACT_EMAIL = "xxxx@outlook.com";
+/** 意见反馈里展示的联系邮箱（替换成真实邮箱只改这里） */
+export const CONTACT_EMAIL = "cuiting12138@outlook.com";
 
 export type LegalSection = {
   titleKey: string;
