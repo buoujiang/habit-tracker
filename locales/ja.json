@@ -7,6 +7,7 @@
   "nav": {
     "dashboard": "ダッシュボード",
     "categories": "カテゴリ",
+    "stats": "統計",
     "settings": "設定",
     "about": "このアプリについて"
   },
@@ -250,6 +251,11 @@
   },
   "stats": {
     "title": "統計",
+    "heading": {
+      "week": "週統計",
+      "month": "月統計",
+      "year": "年統計"
+    },
     "range": "{start} – {end}",
     "yearLabel": "{year}年",
     "tabs": {
@@ -268,6 +274,11 @@
     "totalCheckIns": "期間の合計チェック",
     "checkedHabits": "チェック済みの習慣",
     "habitsUnit": "個",
+    "habitScope": "集計範囲",
+    "scopeAll": "すべての習慣",
+    "scopeHabit": "{name}",
+    "activeDays": "チェックした日数",
+    "emptyHabit": "この期間、この習慣の記録はまだありません。1 回チェックしてみましょう",
     "completionRate": "達成率",
     "rateHint": "実績 {actual} / 予定 {expected}",
     "dailyTitle": "日別のチェック状況",

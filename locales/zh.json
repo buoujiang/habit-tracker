@@ -7,6 +7,7 @@
   "nav": {
     "dashboard": "看板",
     "categories": "分类",
+    "stats": "统计",
     "settings": "设置",
     "about": "关于"
   },
@@ -250,6 +251,11 @@
   },
   "stats": {
     "title": "统计",
+    "heading": {
+      "week": "周统计",
+      "month": "月统计",
+      "year": "年统计"
+    },
     "range": "{start} – {end}",
     "yearLabel": "{year} 年",
     "tabs": {
@@ -268,6 +274,11 @@
     "totalCheckIns": "周期总打卡",
     "checkedHabits": "已打卡习惯",
     "habitsUnit": "个",
+    "habitScope": "统计范围",
+    "scopeAll": "全部习惯",
+    "scopeHabit": "{name}",
+    "activeDays": "打卡天数",
+    "emptyHabit": "该周期这个习惯还没有打卡记录，去完成一次吧",
     "completionRate": "打卡完成率",
     "rateHint": "实际 {actual} / 应打卡 {expected}",
     "dailyTitle": "每日打卡分布",

@@ -10,14 +10,15 @@ import {
   type StatsDayCell,
   type StatsHabitRow,
   type StatsPeriod,
+  type StatsScope,
   type StatsSummary,
   type StatsTab,
 } from "@/lib/stats";
 
 /**
- * 看板底部的「周 / 月 / 年统计」区块。
- * 服务端组件：数据已在服务端聚合完成，这里只负责渲染；
- * 切换 tab 与周期全部用带查询参数的链接，客户端零计算、零额外请求。
+ * 统计页主体（服务端组件）：整体统计或单个习惯的周 / 月 / 年统计。
+ * 数据已在服务端聚合完成，这里只负责渲染；
+ * 切换 tab、周期与统计范围全部用带查询参数的链接，客户端零计算、零额外请求。
  */
 
 const WEEKDAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
@@ -31,8 +32,10 @@ const LEVEL_CLASS = [
   "border-brand bg-brand text-white",
 ] as const;
 
-function hrefFor(tab: StatsTab, offset: number): string {
-  return `/dashboard?tab=${tab}&offset=${offset}#stats`;
+function hrefFor(tab: StatsTab, offset: number, habitId: string | null): string {
+  const params = new URLSearchParams({ tab, offset: String(offset) });
+  if (habitId) params.set("habit", habitId);
+  return `/stats?${params.toString()}`;
 }
 
 function periodOptions(tab: StatsTab): { offset: number; labelKey: string }[] {
@@ -57,9 +60,13 @@ function periodOptions(tab: StatsTab): { offset: number; labelKey: string }[] {
 export async function StatsPanel({
   period,
   summary,
+  habitOptions,
+  scope,
 }: {
   period: StatsPeriod;
   summary: StatsSummary;
+  habitOptions: { id: string; name: string }[];
+  scope: StatsScope;
 }) {
   const locale = await resolveLocale();
   const t = createTranslator(locale);
@@ -76,15 +83,27 @@ export async function StatsPanel({
           end: formatDateLabel(period.end, locale),
         })}`;
 
-  return (
-    <section id="stats" className="space-y-3 scroll-mt-24">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-base font-semibold text-ink">{t("stats.title")}</h2>
-          <p className="mt-0.5 text-xs text-ink-muted">{rangeLabel}</p>
-        </div>
+  const singleHabit = scope.habitId !== null;
 
-        <div className="flex flex-wrap items-center gap-2">
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
+          {t("nav.stats")}
+        </p>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
+          {t(`stats.heading.${period.tab}`)}
+        </h1>
+        <p className="mt-1 text-xs text-ink-muted">
+          {scope.habitName
+            ? t("stats.scopeHabit", { name: scope.habitName })
+            : t("stats.scopeAll")}{" "}
+          · {rangeLabel}
+        </p>
+      </div>
+
+      <Card className="space-y-5 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <nav
             aria-label={t("stats.title")}
             className="flex gap-1 rounded-md border border-line bg-surface/70 p-1"
@@ -94,7 +113,7 @@ export async function StatsPanel({
               return (
                 <Link
                   key={tab}
-                  href={hrefFor(tab, 0)}
+                  href={hrefFor(tab, 0, scope.habitId)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-sm px-3 py-1.5 text-xs font-medium transition-colors",
@@ -114,7 +133,7 @@ export async function StatsPanel({
               return (
                 <Link
                   key={option.offset}
-                  href={hrefFor(period.tab, option.offset)}
+                  href={hrefFor(period.tab, option.offset, scope.habitId)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-sm border px-2.5 py-1.5 text-xs transition-colors",
@@ -130,9 +149,45 @@ export async function StatsPanel({
             })}
           </div>
         </div>
-      </div>
 
-      <Card className="space-y-5 p-5">
+        <div className="space-y-1.5">
+          <p className="text-[11px] text-ink-muted">{t("stats.habitScope")}</p>
+          <div className="flex flex-wrap gap-1.5">
+            <Link
+              href={hrefFor(period.tab, period.offset, null)}
+              aria-current={singleHabit ? undefined : "page"}
+              className={cn(
+                "rounded-full border px-2.5 py-1 text-xs transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50",
+                singleHabit
+                  ? "border-line text-ink-muted hover:bg-surface-muted hover:text-ink"
+                  : "border-brand bg-brand-soft font-medium text-brand-ink",
+              )}
+            >
+              {t("stats.scopeAll")}
+            </Link>
+            {habitOptions.map((habit) => {
+              const active = habit.id === scope.habitId;
+              return (
+                <Link
+                  key={habit.id}
+                  href={hrefFor(period.tab, period.offset, habit.id)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "max-w-[12rem] truncate rounded-full border px-2.5 py-1 text-xs transition-colors",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50",
+                    active
+                      ? "border-brand bg-brand-soft font-medium text-brand-ink"
+                      : "border-line text-ink-muted hover:bg-surface-muted hover:text-ink",
+                  )}
+                >
+                  {habit.name}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Metric
             label={t("stats.totalCheckIns")}
@@ -143,11 +198,19 @@ export async function StatsPanel({
               expected: summary.expected,
             })}
           />
-          <Metric
-            label={t("stats.checkedHabits")}
-            value={`${summary.checkedHabits}/${summary.habitCount}`}
-            unit={t("stats.habitsUnit")}
-          />
+          {singleHabit ? (
+            <Metric
+              label={t("stats.activeDays")}
+              value={String(summary.activeDays)}
+              unit={t("dashboard.dayUnit")}
+            />
+          ) : (
+            <Metric
+              label={t("stats.checkedHabits")}
+              value={`${summary.checkedHabits}/${summary.habitCount}`}
+              unit={t("stats.habitsUnit")}
+            />
+          )}
           <Metric
             label={t("stats.completionRate")}
             value={`${percent}%`}
@@ -158,7 +221,7 @@ export async function StatsPanel({
 
         {summary.totalCheckIns === 0 ? (
           <p className="rounded-md border border-dashed border-line bg-surface-muted/40 p-6 text-center text-sm text-ink-soft">
-            {t("stats.empty")}
+            {singleHabit ? t("stats.emptyHabit") : t("stats.empty")}
           </p>
         ) : period.tab === "year" ? (
           <>
@@ -190,14 +253,16 @@ export async function StatsPanel({
               </ol>
             </div>
 
-            <HabitList
-              habits={summary.habits}
-              title={t("stats.perHabitTitle")}
-              twoColumns
-              valueLabel={(habit) =>
-                t("stats.perHabitValue", { count: habit.count, expected: habit.expected })
-              }
-            />
+            {singleHabit ? null : (
+              <HabitList
+                habits={summary.habits}
+                title={t("stats.perHabitTitle")}
+                twoColumns
+                valueLabel={(habit) =>
+                  t("stats.perHabitValue", { count: habit.count, expected: habit.expected })
+                }
+              />
+            )}
           </>
         ) : (
           <div className="grid gap-5 lg:grid-cols-2">
@@ -236,17 +301,19 @@ export async function StatsPanel({
               </div>
             </div>
 
-            <HabitList
-              habits={summary.habits}
-              title={t("stats.perHabitTitle")}
-              valueLabel={(habit) =>
-                t("stats.perHabitValue", { count: habit.count, expected: habit.expected })
-              }
-            />
+            {singleHabit ? null : (
+              <HabitList
+                habits={summary.habits}
+                title={t("stats.perHabitTitle")}
+                valueLabel={(habit) =>
+                  t("stats.perHabitValue", { count: habit.count, expected: habit.expected })
+                }
+              />
+            )}
           </div>
         )}
       </Card>
-    </section>
+    </div>
   );
 }
 

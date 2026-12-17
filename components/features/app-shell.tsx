@@ -15,6 +15,7 @@ import { useI18n } from "@/lib/i18n/provider";
 const NAV_ITEMS = [
   { href: "/dashboard", labelKey: "nav.dashboard", tour: "nav-dashboard" },
   { href: "/categories", labelKey: "nav.categories", tour: "nav-categories" },
+  { href: "/stats", labelKey: "nav.stats", tour: "nav-stats" },
   { href: "/settings", labelKey: "nav.settings", tour: "nav-settings" },
   { href: "/about", labelKey: "nav.about", tour: "nav-about" },
 ] as const;
@@ -36,6 +37,16 @@ function NavIcon({ href }: { href: string }) {
     return (
       <svg viewBox="0 0 20 20" className="size-5" fill="none" aria-hidden="true">
         <path d="M2.8 6.2c0-1 .8-1.8 1.8-1.8h2.6l1.6 2h6.6c1 0 1.8.8 1.8 1.8v6.2c0 1-.8 1.8-1.8 1.8H4.6c-1 0-1.8-.8-1.8-1.8V6.2Z" {...common} />
+      </svg>
+    );
+  }
+  if (href === "/stats") {
+    return (
+      <svg viewBox="0 0 20 20" className="size-5" fill="none" aria-hidden="true">
+        <path d="M3.4 16.2h13.2" {...common} />
+        <rect x="4.6" y="10.4" width="2.8" height="4.2" rx="0.8" {...common} />
+        <rect x="8.6" y="7.2" width="2.8" height="7.4" rx="0.8" {...common} />
+        <rect x="12.6" y="4" width="2.8" height="10.6" rx="0.8" {...common} />
       </svg>
     );
   }
@@ -127,7 +138,7 @@ export function AppShell({ email, children }: { email: string; children: React.R
         className="glass fixed inset-x-0 bottom-0 z-40 border-t border-line pb-[env(safe-area-inset-bottom)] sm:hidden"
         aria-label={t("nav.dashboard")}
       >
-        <div className="grid grid-cols-4">
+        <div className="grid grid-cols-5">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
             return (

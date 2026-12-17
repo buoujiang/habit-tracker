@@ -135,12 +135,21 @@ export type StatsSummary = {
   checkedHabits: number;
   /** 参与统计的习惯总数 */
   habitCount: number;
+  /** 周期内有打卡记录的天数（单习惯视角更有意义） */
+  activeDays: number;
   expected: number;
   /** 0–1，已做上限裁剪 */
   rate: number;
   days: StatsDayCell[];
   months: StatsMonthCell[];
   habits: StatsHabitRow[];
+};
+
+/** 统计范围：整体（全部习惯）或某一个习惯 */
+export type StatsScope = {
+  /** null = 全部习惯 */
+  habitId: string | null;
+  habitName: string | null;
 };
 
 /** 安全比率：分母为 0 或非法值时返回 0，结果夹在 [0, 1] */
@@ -236,6 +245,7 @@ export function buildStats(input: {
     totalCheckIns: checkIns.length,
     checkedHabits: countByHabit.size,
     habitCount: habits.length,
+    activeDays: countByDate.size,
     expected,
     rate: safeRatio(checkIns.length, expected),
     days,

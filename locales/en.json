@@ -7,6 +7,7 @@
   "nav": {
     "dashboard": "Dashboard",
     "categories": "Categories",
+    "stats": "Statistics",
     "settings": "Settings",
     "about": "About"
   },
@@ -250,6 +251,11 @@
   },
   "stats": {
     "title": "Statistics",
+    "heading": {
+      "week": "Weekly statistics",
+      "month": "Monthly statistics",
+      "year": "Yearly statistics"
+    },
     "range": "{start} – {end}",
     "yearLabel": "{year}",
     "tabs": {
@@ -268,6 +274,11 @@
     "totalCheckIns": "Total check-ins",
     "checkedHabits": "Habits checked",
     "habitsUnit": "habits",
+    "habitScope": "Scope",
+    "scopeAll": "All habits",
+    "scopeHabit": "{name}",
+    "activeDays": "Days checked",
+    "emptyHabit": "No check-ins for this habit in this period yet — go check it once!",
     "completionRate": "Completion rate",
     "rateHint": "Actual {actual} / expected {expected}",
     "dailyTitle": "Daily check-ins",
