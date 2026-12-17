@@ -130,7 +130,13 @@ export interface Database {
       >;
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      /** 登录时判断邮箱是否已注册（只返回布尔，不返回账号信息） */
+      email_registered: {
+        Args: { p_email: string };
+        Returns: boolean;
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };

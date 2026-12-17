@@ -50,13 +50,15 @@ export function LoginForm({ nextPath, configured }: { nextPath: string; configur
         if (result.field === "password") setFieldErrors({ password: result.message });
         setNeedsConfirm(result.code === "EMAIL_NOT_CONFIRMED");
 
-        toast.error(result.message, {
-          key: "login-error",
-          action:
-            result.code === "NETWORK"
-              ? { label: t("common.retry"), onClick: () => void attempt() }
-              : undefined,
-        });
+        // 网络故障给「重试」；邮箱未注册直接给「去注册」入口
+        const action =
+          result.code === "NETWORK"
+            ? { label: t("common.retry"), onClick: () => void attempt() }
+            : result.code === "EMAIL_NOT_REGISTERED"
+              ? { label: t("auth.goRegister"), onClick: () => router.push("/register") }
+              : undefined;
+
+        toast.error(result.message, { key: "login-error", action });
         setPending(false);
         return;
       }

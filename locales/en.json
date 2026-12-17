@@ -110,6 +110,8 @@
     "notFound": "We couldn't find that data — it may have been deleted",
     "configMissing": "Supabase URL and key are missing. Add them to .env.local and restart",
     "emailAlreadyRegistered": "This email is already registered. Please log in instead",
+    "emailNotRegistered": "This email hasn't been registered yet — please sign up first",
+    "wrongPassword": "Incorrect password. Please try again",
     "emailNotConfirmed": "Your email is not activated yet. Click the activation link in your inbox, then log in",
     "invalidCredentials": "Email or password is incorrect. Please try again",
     "sessionExpired": "Your session has expired. Please log in again",

@@ -110,6 +110,8 @@
     "notFound": "没有找到对应的数据，可能已经被删除",
     "configMissing": "还没有配置 Supabase 地址与密钥，请在 .env.local 中补全后重启服务",
     "emailAlreadyRegistered": "这个邮箱已经注册过了，请直接登录",
+    "emailNotRegistered": "该邮箱还没有注册，请先注册后再登录",
+    "wrongPassword": "密码不正确，请重新输入",
     "emailNotConfirmed": "邮箱还没有激活，请到邮箱点击激活链接后再登录",
     "invalidCredentials": "邮箱或密码不正确，请再试一次",
     "sessionExpired": "登录状态已过期，请重新登录",

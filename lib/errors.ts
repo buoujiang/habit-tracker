@@ -13,8 +13,10 @@ export type ErrorCode =
   | "NOT_FOUND"
   | "CONFIG_MISSING"
   | "EMAIL_ALREADY_REGISTERED"
+  | "EMAIL_NOT_REGISTERED"
   | "EMAIL_NOT_CONFIRMED"
   | "INVALID_CREDENTIALS"
+  | "WRONG_PASSWORD"
   | "SESSION_EXPIRED"
   | "RATE_LIMITED"
   | "WEAK_PASSWORD"
@@ -30,8 +32,10 @@ export const ERROR_I18N_KEY: Record<ErrorCode, string> = {
   NOT_FOUND: "errors.notFound",
   CONFIG_MISSING: "errors.configMissing",
   EMAIL_ALREADY_REGISTERED: "errors.emailAlreadyRegistered",
+  EMAIL_NOT_REGISTERED: "errors.emailNotRegistered",
   EMAIL_NOT_CONFIRMED: "errors.emailNotConfirmed",
   INVALID_CREDENTIALS: "errors.invalidCredentials",
+  WRONG_PASSWORD: "errors.wrongPassword",
   SESSION_EXPIRED: "errors.sessionExpired",
   RATE_LIMITED: "errors.rateLimited",
   WEAK_PASSWORD: "errors.weakPassword",

@@ -348,7 +348,31 @@ set icon = '🗂️'
 where is_default = true and icon = 'sparkles';
 
 -- ---------------------------------------------------------------------------
--- 9. 自检 SQL（在 SQL Editor 里执行可用于验收）
+-- 9. 登录辅助函数：判断邮箱是否已注册
+--    用途：Supabase 对「邮箱不存在」与「密码错误」统一返回 invalid_credentials，
+--    前端无法区分；这里提供一个只返回布尔、不泄露任何账号信息的函数，
+--    登录失败时由服务端调用，从而给出「该邮箱尚未注册」这类更准确的提示。
+--    注意：该函数可被匿名调用，等于允许探测邮箱是否注册，属于需求要求的行为。
+-- ---------------------------------------------------------------------------
+create or replace function public.email_registered(p_email text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+  select exists (
+    select 1
+    from auth.users u
+    where lower(u.email) = lower(btrim(p_email))
+  );
+$$;
+
+revoke all on function public.email_registered(text) from public;
+grant execute on function public.email_registered(text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 10. 自检 SQL（在 SQL Editor 里执行可用于验收）
 -- ---------------------------------------------------------------------------
 -- 9.1 确认五张表 RLS 均已开启（relrowsecurity 应全为 true）
 -- select relname, relrowsecurity from pg_class
@@ -367,3 +391,6 @@ where is_default = true and icon = 'sparkles';
 -- 在浏览器登录 A 账号后，前端调用：
 --   select * from check_ins;  -- 只会看到 A 自己的记录
 -- 直接尝试读取 B 的 habit_id 时返回空数组，且不会报英文错误（前端映射为通俗提示）。
+--
+-- 10.5 确认邮箱探测函数已就绪（登录页「该邮箱尚未注册」提示依赖它）
+-- select public.email_registered('someone@example.com');

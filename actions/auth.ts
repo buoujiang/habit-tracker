@@ -24,6 +24,29 @@ export type AuthActionResult =
   | { ok: true; notice?: string; needsEmailConfirm?: boolean }
   | { ok: false; code: ErrorCode; message: string; field?: AuthField };
 
+/**
+ * 探测邮箱是否已注册。
+ * Supabase 对「邮箱不存在」与「密码错误」都返回 invalid_credentials，
+ * 这里调用 email_registered() 区分两种情况；函数缺失或调用失败时返回 null，
+ * 调用方回落到原来的通用文案，不影响登录主流程。
+ */
+async function isEmailRegistered(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  email: string,
+): Promise<boolean | null> {
+  try {
+    const { data, error } = await supabase.rpc("email_registered", { p_email: email });
+    if (error) {
+      logError("signIn.emailRegistered", error);
+      return null;
+    }
+    return data === true;
+  } catch (error) {
+    logError("signIn.emailRegistered", error);
+    return null;
+  }
+}
+
 /** 登录：邮箱 + 密码 */
 export async function signIn(input: { email: string; password: string }): Promise<AuthActionResult> {
   const t = await getTranslator();
@@ -52,6 +75,28 @@ export async function signIn(input: { email: string; password: string }): Promis
     if (error) {
       const code = resolveErrorCode(error);
       logError("signIn", error);
+
+      // 凭据错误再细分为「邮箱未注册」与「密码不对」，提示更贴近真实原因
+      if (code === "INVALID_CREDENTIALS") {
+        const registered = await isEmailRegistered(supabase, input.email.trim());
+        if (registered === false) {
+          return {
+            ok: false,
+            code: "EMAIL_NOT_REGISTERED",
+            message: t(ERROR_I18N_KEY.EMAIL_NOT_REGISTERED),
+            field: "email",
+          };
+        }
+        if (registered === true) {
+          return {
+            ok: false,
+            code: "WRONG_PASSWORD",
+            message: t(ERROR_I18N_KEY.WRONG_PASSWORD),
+            field: "password",
+          };
+        }
+      }
+
       return {
         ok: false,
         code,
