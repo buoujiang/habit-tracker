@@ -102,18 +102,21 @@ export function AppShell({ email, children }: { email: string; children: React.R
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageSwitcher className="hidden sm:inline-flex" />
+            <div className="hidden sm:flex">
+              <LanguageSwitcher />
+            </div>
             <ThemeToggle />
-            <Button
-              variant="ghost"
-              size="sm"
-              loading={loggingOut}
-              loadingText={t("common.loggingOut")}
-              onClick={handleLogout}
-              className="hidden sm:inline-flex"
-            >
-              {t("common.logout")}
-            </Button>
+            <div className="hidden sm:flex">
+              <Button
+                variant="ghost"
+                size="sm"
+                loading={loggingOut}
+                loadingText={t("common.loggingOut")}
+                onClick={handleLogout}
+              >
+                {t("common.logout")}
+              </Button>
+            </div>
           </div>
         </div>
       </header>

@@ -209,7 +209,7 @@ begin
 
   -- 首次使用时自动创建「默认分类」，名称仅作兜底，界面按当前语言渲染
   insert into public.categories (user_id, name, color, icon, sort_order, is_default)
-  values (new.id, '默认分类', '#a8e6cf', 'sparkles', 0, true);
+  values (new.id, '默认分类', '#a8e6cf', '🗂️', 0, true);
 
   return new;
 end;
@@ -336,11 +336,16 @@ from auth.users u
 on conflict (id) do nothing;
 
 insert into public.categories (user_id, name, color, icon, sort_order, is_default)
-select p.id, '默认分类', '#a8e6cf', 'sparkles', 0, true
+select p.id, '默认分类', '#a8e6cf', '🗂️', 0, true
 from public.profiles p
 where not exists (
   select 1 from public.categories c where c.user_id = p.id and c.is_default = true
 );
+
+-- 历史数据修正：早期版本给默认分类写的是图标名 sparkles，界面会把它当文字渲染出来
+update public.categories
+set icon = '🗂️'
+where is_default = true and icon = 'sparkles';
 
 -- ---------------------------------------------------------------------------
 -- 9. 自检 SQL（在 SQL Editor 里执行可用于验收）
