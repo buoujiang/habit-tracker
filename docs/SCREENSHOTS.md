@@ -125,7 +125,9 @@
 
 | 编号 | 文件名 | 内容要点 |
 | --- | --- | --- |
-| 45 | `—` | Supabase SQL Editor 执行 schema.sql 的结果截图：需要登录云端控制台，无法本地自动获取；以 48 的真实接口验证结果替代，并在答辩时现场演示 |
+| 45 | `45-schema-rls.png` | Supabase SQL Editor 执行 `supabase/schema.sql`：编辑器内可见脚本头部说明，结果区为 **Success. No rows returned**（脚本幂等，可重复执行） |
+| 45b | `45b-rls-policies-1.png` ~ `45b-rls-policies-3.png` | `pg_policies` 策略明细：共 20 条（5 张业务表 × select/insert/update/delete 各 1 条），USING / WITH CHECK 全部为 `user_id = auth.uid()`；结果一屏放不下，分三段截 |
+| 45c | `45c-table-rows.png` | 五张业务表真实行数：profiles / categories / habits / check_ins / habit_reminders（两个演示账号的数据） |
 | 46 | `46-selftest.png` | `npm run test:streak` 终端输出：8 组共 36 项边界用例全部通过 |
 | 47 | `47-build.png` | `npm run build` 终端输出：编译通过 + 13 条路由表（全部为动态服务端渲染） |
 | 48 | `48-rls-two-accounts.png` | 两个真实账号交叉验证：A 用自己的 token 只读到自己的 8 行；显式查询 B 的 habits / check_ins 均返回 0 行；匿名密钥无数据 |
