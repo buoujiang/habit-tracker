@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/cn";
@@ -344,6 +344,13 @@ export function ReminderEditor({
   );
 }
 
+const HOURS = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, "0"));
+const MINUTES = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, "0"));
+
+/**
+ * 时刻选择器：原生 time 控件的下拉面板由浏览器绘制、无法定制样式，
+ * 因此改用自绘面板（马卡龙配色），取值格式与语义不变（HH:mm）。
+ */
 function TimeField({
   id,
   label,
@@ -358,23 +365,172 @@ function TimeField({
   onChange: (value: string) => void;
 }) {
   const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  /** 面板展开方向：下方空间不够时向上弹，避免被视口裁掉 */
+  const [upward, setUpward] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // 打开时把已选的小时 / 分钟滚到列中间，避免用户自己翻找
+  useEffect(() => {
+    if (!open) return;
+    panelRef.current?.querySelectorAll<HTMLElement>('[data-selected="true"]').forEach((node) => {
+      const column = node.parentElement;
+      if (!column) return;
+      column.scrollTop = node.offsetTop - column.clientHeight / 2 + node.offsetHeight / 2;
+    });
+  }, [open]);
+
+  const handleToggle = () => {
+    if (!open) {
+      const rect = boxRef.current?.getBoundingClientRect();
+      setUpward(rect ? window.innerHeight - rect.bottom < 340 : false);
+    }
+    setOpen((prev) => !prev);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!boxRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const safe = isValidTime(value) ? value : "08:00";
+  const [hour, minute] = safe.split(":");
+
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1.5" ref={boxRef}>
       <label htmlFor={id} className="block text-sm font-medium text-ink-soft">
         {label}
       </label>
-      <input
-        id={id}
-        type="time"
-        value={value}
-        aria-invalid={invalid || undefined}
-        onChange={(event) => onChange(event.target.value)}
-        className={cn(
-          "h-11 w-full rounded-md border bg-surface px-3 text-sm text-ink transition-colors",
-          "focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40",
-          invalid ? "border-danger" : "border-line hover:border-line-strong",
-        )}
-      />
+
+      <div className="relative">
+        <button
+          id={id}
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={handleToggle}
+          className={cn(
+            "flex h-11 w-full items-center justify-between gap-2 rounded-md border bg-surface px-3 text-left text-sm transition-colors",
+            "focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+            invalid ? "border-danger" : "border-line hover:border-line-strong",
+          )}
+        >
+          <span className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="grid size-6 place-items-center rounded-full bg-gradient-to-br from-[#a8e6cf] to-[#a8d8ea] text-[#22414c] shadow-[0_4px_10px_-6px_rgba(74,166,150,0.9)]"
+            >
+              <svg viewBox="0 0 20 20" className="size-3.5" fill="none">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M10 6.4V10l2.7 1.9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="font-semibold tabular-nums tracking-wide text-ink">{safe}</span>
+          </span>
+          <svg
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+            fill="none"
+            className={cn("size-4 text-ink-muted transition-transform", open ? "rotate-180" : "")}
+          >
+            <path d="M6 8l4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        {open ? (
+          <div
+            role="dialog"
+            aria-label={label}
+            className={cn(
+              "absolute left-0 z-50 w-[19rem] max-w-full overflow-hidden rounded-2xl border border-[#ece4f8] bg-gradient-to-b from-white to-[#fbf8ff] p-3 shadow-[0_24px_64px_-28px_rgba(77,107,255,0.55)] dark:border-line dark:from-[#161e30] dark:to-[#131a29]",
+              upward ? "bottom-[calc(100%+0.5rem)]" : "top-[calc(100%+0.5rem)]",
+            )}
+            ref={panelRef}
+          >
+            <div className="mb-2 flex items-center justify-between rounded-lg bg-[#f6f2ff] px-2.5 py-1.5 dark:bg-brand-soft">
+              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+                {t("reminders.timeLabelSingle")}
+              </span>
+              <span className="text-sm font-semibold tabular-nums text-brand-ink dark:text-brand">
+                {safe}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div data-column="hour">
+                <p className="mb-1 px-1 text-[11px] font-semibold tracking-wide text-ink-muted">HH</p>
+                <div className="max-h-40 space-y-1 overflow-y-auto pr-1 [mask-image:linear-gradient(to_bottom,black_88%,transparent)]">
+                  {HOURS.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={item === hour}
+                      data-selected={item === hour}
+                      onClick={() => onChange(`${item}:${minute}`)}
+                      className={cn(
+                        "w-full rounded-lg px-2 py-1.5 text-center text-sm tabular-nums transition-colors",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+                        item === hour
+                          ? "bg-gradient-to-br from-[#a8e6cf] to-[#a8d8ea] font-semibold text-[#1f3b45] shadow-[0_6px_16px_-10px_rgba(74,166,150,0.9)]"
+                          : "text-ink-soft hover:bg-[#eefaf5] dark:hover:bg-brand-soft",
+                      )}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div data-column="minute">
+                <p className="mb-1 px-1 text-[11px] font-semibold tracking-wide text-ink-muted">MM</p>
+                <div className="max-h-40 space-y-1 overflow-y-auto pr-1 [mask-image:linear-gradient(to_bottom,black_88%,transparent)]">
+                  {MINUTES.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={item === minute}
+                      data-selected={item === minute}
+                      onClick={() => onChange(`${hour}:${item}`)}
+                      className={cn(
+                        "w-full rounded-lg px-2 py-1.5 text-center text-sm tabular-nums transition-colors",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+                        item === minute
+                          ? "bg-gradient-to-br from-[#cbb8ff] to-[#ffb3c1] font-semibold text-[#2b2140] shadow-[0_6px_16px_-10px_rgba(155,120,255,0.9)]"
+                          : "text-ink-soft hover:bg-[#f7f1ff] dark:hover:bg-brand-soft",
+                      )}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-2 flex justify-end border-t border-[#efe7fb] pt-2 dark:border-line">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="rounded-lg bg-gradient-to-r from-[#a8e6cf] to-[#cbb8ff] px-3 py-1.5 text-xs font-semibold text-[#22303f] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+              >
+                {t("common.done")}
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </div>
+
       {invalid ? (
         <p role="alert" className="text-xs text-danger">
           {t("validation.reminderTimeInvalid")}
