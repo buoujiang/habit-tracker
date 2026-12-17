@@ -87,6 +87,7 @@
 | 编号 | 文件名 | 内容要点 |
 | --- | --- | --- |
 | 38 | `38-about-privacy.png` | 关于页默认 tab：隐私政策（收集哪些数据 + 数据用途），顶部四个 tab |
+| 38b | `38b-legal-privacy.png` | 独立页 `/legal/privacy`：注册页与关于页链接过去的隐私政策全文（含更新日期） |
 | 39 | `39-legal-terms.png` | 独立页 `/legal/terms`：用户协议（使用规范 + 免责说明 + 协议变更） |
 | 40a | `40a-about-feedback.png` | 关于页「意见反馈」tab（联系邮箱） |
 | 40b | `40b-about-changelog.png` | 关于页「版本记录」tab（v1.0.0 标题 + 日期） |
